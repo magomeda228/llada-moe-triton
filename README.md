@@ -24,7 +24,17 @@ The transition from the CPU-bound execution of native realizations to the GPU-co
 | **GPU Utilization** | 11.47% | **51.03%** | **4.45×** |
 | **Est. SM Efficiency** | 4.75% | **47.92%** | **10.1×** |
 | **CPU Dispatch Overhead** | ~67% of step time | **32% of step time** | **2.1× Reduction** |
-| **Scaling Correlation** | $R^2 = 0.0026$ | **$R^2 = 0.9784$** | **Linear Scaling** |
+| Scaling Correlation | $R^2 = 0.0026$ | **$R^2 = 0.9784$** | **Linear Scaling** |
+
+### ⚡ Performance Results at a Glance
+
+*   **Speedup:** **6×** improvement in peak throughput (>300 tokens/s).
+*   **Latency:** **~500 ms** baseline for short sequences (vs. ~8.4s native).
+*   **Dispatch Cost:** **20×** reduction in fixed overhead ($b \approx 0.414$ vs. $8.385$).
+*   **Execution Profile:** **51%+** of time spent on active GPU kernels (vs. <12% native).
+*   **Host Overhead:** Reduced CPU dispatch from **67%** to **32%** (2.1× reduction).
+*   **VRAM Stability:** Constant **~14 GiB** footprint with negligible fluctuations ($\Delta \approx 100$ MiB).
+*   **Accuracy:** Maintained **~50--60%** GSM8K reasoning performance.
 
 ## 🛠️ Key Features
 
@@ -48,13 +58,13 @@ pip install torch triton transformers packaging
 from transformers import AutoModel
 from llada_moe_patching_triton import optimize_llada_moe
 
-# Load your LLaDA model
+#load-model
 model = AutoModel.from_pretrained("inclusionAI/LLaDA-MoE-7B", trust_remote_code=True).cuda()
 
-# Patch the MoE layers in-place
+#patching
 model = optimize_llada_moe(model)
 
-# The model now operates in a hardware-limited, high-throughput regime
+#after that model was patched
 ```
 
 ## 🔬 How it Works
@@ -67,11 +77,7 @@ model = optimize_llada_moe(model)
 ## 🗺️ Roadmap
 
 - [ ] **Hopper/Blackwell Support**: Leveraging Tensor Memory Accelerator (TMA) and specialized Tensor Core instructions (H100/B200).
-- [ ] **CUDA Graph Integration**: Further mitigating the remaining 32% host-side overhead to reach 0% dispatch latency.
-
-## 📜 Disclaimer
-
-This optimization disables gradients for the expert weights (`requires_grad=False`). It is primarily intended for **inference** and high-performance deployment.
+- [ ] **CUDA Graph Integration**: Further mitigating the remaining 32% host-side overhead to reach 0-5% dispatch latency.
 
 ## 📚 References (BibTeX)
 
