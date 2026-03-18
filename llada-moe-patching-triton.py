@@ -6,7 +6,6 @@ import triton.language as tl
 from packaging import version
 import warnings
 import transformers
-import gc
 
 @triton.autotune(
     configs=[
@@ -127,7 +126,6 @@ class FastLLaDAMoE(nn.Module):
         self.w_down = nn.Parameter(w2.transpose(1, 2).contiguous())
 
         del original_block.experts
-        gc.collect()
         torch.cuda.empty_cache()
 
     def forward(self, hidden_states):
