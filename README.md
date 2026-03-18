@@ -85,9 +85,9 @@ If you use this work in your research, please cite:
 
 ```bibtex
 @software{llada_moe_triton,
-  author = {InclusionAI},
+  author = {A.D. Manakonov},
   title = {Triton-MoE: High-Performance LLaDA MoE Optimization},
   year = {2025},
-  url = {https://github.com/InclusionAI/triton-moe}
+  url = {https://github.com/magomeda228/llada-moe-triton}
 }
 ```
