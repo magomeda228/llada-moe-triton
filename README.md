@@ -1,5 +1,5 @@
 # Triton-MoE: High-Performance LLaDA MoE Optimization
-[![Paper](https://img.shields.io/badge/Paper-PDF-orange.svg)]([https://doi.org/10.5281/zenodo.19116471])
+[![Paper](https://img.shields.io/badge/Paper-PDF-orange.svg)](https://doi.org/10.5281/zenodo.19116471)
 [![Triton](https://img.shields.io/badge/Kernel-Triton-blue.svg)](https://github.com/openai/triton)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
